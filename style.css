@@ -1,0 +1,172 @@
+/* Variables de diseño estilo K-Pop Premium */
+:root {
+    --primary-neon: #ff007f;
+    --secondary-neon: #00f0ff;
+    --accent-glow: #9b5de5;
+    --dark-bg: #0b031a;
+    --glass-bg: rgba(255, 255, 255, 0.07);
+    --glass-border: rgba(255, 255, 255, 0.12);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Outfit', sans-serif;
+    background: var(--dark-bg);
+    background-image: 
+        radial-gradient(at 15% 20%, rgba(255, 0, 127, 0.18) 0px, transparent 50%),
+        radial-gradient(at 85% 80%, rgba(0, 240, 255, 0.18) 0px, transparent 50%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow-x: hidden;
+    padding: 40px 20px;
+}
+
+/* Canvas para la lluvia de confeti de fondo */
+#canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+}
+
+/* Tarjeta Elegante con efecto Cristal (Glassmorphism) */
+.main-card {
+    background: var(--glass-bg);
+    backdrop-filter: blur(25px);
+    -webkit-backdrop-filter: blur(25px);
+    border: 1px solid var(--glass-border);
+    border-radius: 32px;
+    padding: 45px 35px;
+    width: 100%;
+    max-width: 580px;
+    z-index: 10;
+    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.6);
+    position: relative;
+    color: #ffffff;
+    text-align: center;
+}
+
+/* Efecto de luz brillante superior */
+.glow-effect {
+    position: absolute;
+    top: -15%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 70%;
+    height: 30%;
+    background: linear-gradient(90deg, var(--primary-neon), var(--secondary-neon));
+    filter: blur(50px);
+    opacity: 0.25;
+    pointer-events: none;
+}
+
+/* Cabecera / Nombres */
+.hero-section {
+    margin-bottom: 35px;
+}
+
+.badge {
+    background: linear-gradient(45deg, var(--primary-neon), var(--accent-glow));
+    font-size: 0.75rem;
+    font-weight: 800;
+    padding: 6px 18px;
+    border-radius: 50px;
+    letter-spacing: 2px;
+    box-shadow: 0 0 15px rgba(255, 0, 127, 0.3);
+}
+
+.neon-text {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 900;
+    font-size: 2.5rem;
+    letter-spacing: 1px;
+    margin-top: 15px;
+    color: #ffffff;
+}
+
+.dynamic-name {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 900;
+    font-size: 4.2rem;
+    line-height: 1.1;
+    letter-spacing: 2px;
+    color: #ffffff;
+    text-shadow: 
+        0 0 10px var(--primary-neon),
+        0 0 30px var(--primary-neon),
+        0 0 50px var(--accent-glow);
+    animation: pulseGlow 2.5s infinite alternate;
+}
+
+.age-tag {
+    margin-top: 8px;
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: var(--secondary-neon);
+    text-shadow: 0 0 8px rgba(0, 240, 255, 0.4);
+}
+
+/* Sección de la Foto */
+.photo-section {
+    margin-bottom: 35px;
+}
+
+.album-frame {
+    position: relative;
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.4);
+    border: 2px solid var(--glass-border);
+    aspect-ratio: 16 / 10;
+}
+
+.album-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.frame-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: linear-gradient(transparent, rgba(11, 3, 26, 0.85));
+    padding: 12px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    color: var(--secondary-neon);
+}
+
+/* Sección de Mensaje */
+.message-section {
+    background: rgba(0, 0, 0, 0.2);
+    padding: 25px;
+    border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.03);
+}
+
+.birthday-message {
+    font-size: 1.1rem;
+    line-height: 1.7;
+    color: #e2e2e9;
+    font-weight: 400;
+    text-align: center;
+}
+
+/* Animaciones */
+@keyframes pulseGlow {
+    0% { text-shadow: 0 0 10px var(--primary-neon), 0 0 20px var(--primary-neon); }
+    100% { text-shadow: 0 0 20px var(--primary-neon), 0 0 35px var(--primary-neon), 0 0 50px var(--secondary-neon); }
+}
